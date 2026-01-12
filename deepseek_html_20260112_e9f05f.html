@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Marry Me? | Arman & Suhana</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --diamond: #b9f2ff;
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --rose: #FF007F;
+            --navy: #0A1931;
+            --light-bg: #F8F8FF;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #0A1931 0%, #1A1A2E 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 80px 20px 40px;
+            background: linear-gradient(135deg, rgba(10, 25, 49, 0.9) 0%, rgba(26, 26, 46, 0.9) 100%), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><path d="M50 0L60 30L90 30L65 50L75 80L50 60L25 80L35 50L10 30L40 30Z" fill="%23FFD700" fill-opacity="0.1"/></svg>');
+            position: relative;
+            overflow: hidden;
+            border-radius: 0 0 50px 50px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        
+        .proposal-title {
+            font-family: 'Cinzel', serif;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px var(--diamond), 0 0 40px var(--rose);
+            color: white;
+            position: relative;
+            z-index: 2;
+            letter-spacing: 3px;
+        }
+        
+        .couple-names {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--gold);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .heart-divider {
+            font-size: 2.5rem;
+            color: var(--rose);
+            margin: 0 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+        
+        /* Navigation */
+        .proposal-nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .nav-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid var(--gold);
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-btn:hover {
+            background: var(--rose);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 0, 127, 0.3);
+        }
+        
+        .nav-btn.active {
+            background: var(--gold);
+            color: var(--navy);
+        }
+        
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        /* Section Common */
+        .section {
+            display: none;
+            animation: fadeIn 1s forwards;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 2.8rem;
+            color: var(--gold);
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(to right, transparent, var(--gold), transparent);
+        }
+        
+        /* Our Story Section */
+        .story-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .story-timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .story-card {
+            background: rgba(10, 25, 49, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--rose);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .story-date {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Reasons Section */
+        .reasons-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .reason-card {
+            background: rgba(185, 242, 255, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(185, 242, 255, 0.2);
+        }
+        
+        .reason-card:hover {
+            background: rgba(185, 242, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .reason-icon {
+            font-size: 3rem;
+            color: var(--diamond);
+            margin-bottom: 15px;
+        }
+        
+        /* Diamond Ring Section */
+        .ring-section {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .ring-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+            height: 300px;
+        }
+        
+        .diamond-ring {
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle at 30% 30%, var(--diamond), transparent 70%);
+            border-radius: 50%;
+            box-shadow: 0 0 50px var(--diamond), 0 0 100px var(--diamond);
+            animation: ringRotate 10s infinite linear;
+        }
+        
+        @keyframes ringRotate {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .ring-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: var(--gold);
+            text-shadow: 0 0 10px var(--gold);
+            z-index: 2;
+        }
+        
+        /* Proposal Section */
+        .proposal-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 60px 40px;
+            margin-bottom: 50px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+        
+        .proposal-text {
+            font-size: 2rem;
+            line-height: 1.6;
+            margin-bottom: 40px;
+            color: white;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .proposal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+        
+        .proposal-btn {
+            padding: 20px 50px;
+            font-size: 1.8rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+            min-width: 200px;
+        }
+        
+        .yes-btn {
+            background: linear-gradient(to right, #00b09b, #96c93d);
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 176, 155, 0.4);
+        }
+        
+        .yes-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 176, 155, 0.6);
+        }
+        
+        .no-btn {
+            background: linear-gradient(to right, #FF416C, #FF4B2B);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 65, 108, 0.4);
+        }
+        
+        .no-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(255, 65, 108, 0.6);
+        }
+        
+        .proposal-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .proposal-btn:hover::after {
+            left: 100%;
+        }
+        
+        /* Future Dreams Section */
+        .future-section {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 40px;
+            margin-bottom: 50px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .dreams-visual {
+            max-width: 800px;
+            margin: 40px auto;
+            position: relative;
+            height: 200px;
+        }
+        
+        .dream-item {
+            position: absolute;
+            background: rgba(255, 215, 0, 0.1);
+            border: 2px solid var(--gold);
+            border-radius: 15px;
+            padding: 20px;
+            width: 180px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s;
+        }
+        
+        .dream-item:hover {
+            transform: scale(1.1);
+            z-index: 10;
+        }
+        
+        /* Confirmation Section */
+        .confirmation-section {
+            display: none;
+            text-align: center;
+            padding: 80px 20px;
+            animation: fadeIn 2s forwards;
+        }
+        
+        .celebration-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            color: var(--rose);
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px var(--rose);
+            animation: celebrationText 3s infinite alternate;
+        }
+        
+        @keyframes celebrationText {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+        
+        .celebration-text {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(10, 25, 49, 0.9);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 50px 50px 0 0;
+            margin-top: 60px;
+            border-top: 3px solid var(--gold);
+        }
+        
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .agency-info {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--diamond);
+        }
+        
+        .agency-name {
+            color: var(--gold);
+            font-weight: 700;
+        }
+        
+        .footer-text {
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #cccccc;
+            font-size: 1.1rem;
+        }
+        
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            background: #4267B2;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .social-link:hover {
+            background: #365899;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .social-link i {
+            margin-right: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .copyright {
+            margin-top: 40px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .product-tag {
+            background: rgba(255, 215, 0, 0.2);
+            color: var(--gold);
+            padding: 10px 25px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-top: 20px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 215, 0, 0.5);
+        }
+        
+        /* Stars Background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+        
+        /* Floating Diamonds */
+        .diamonds {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .diamond {
+            position: absolute;
+            color: var(--diamond);
+            font-size: 20px;
+            opacity: 0;
+            animation: diamondFloat 15s linear infinite;
+        }
+        
+        @keyframes diamondFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .proposal-title {
+                font-size: 2.8rem;
+            }
+            
+            .couple-names {
+                font-size: 2.5rem;
+            }
+            
+            .proposal-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .proposal-btn {
+                width: 90%;
+                margin-bottom: 20px;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .reasons-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .celebration-title {
+                font-size: 3.5rem;
+            }
+            
+            .dreams-visual {
+                height: 500px;
+            }
+            
+            .dream-item {
+                position: relative;
+                width: 80%;
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="stars" id="stars"></div>
+    <div class="diamonds" id="diamonds"></div>
+    
+    <!-- Header -->
+    <header class="header">
+        <h1 class="proposal-title">WILL YOU MARRY ME?</h1>
+        <div class="couple-names">
+            Arman <span class="heart-divider">❤</span> Suhana
+        </div>
+        
+        <div class="proposal-nav">
+            <button class="nav-btn active" data-section="story">Our Story</button>
+            <button class="nav-btn" data-section="reasons">Why I Love You</button>
+            <button class="nav-btn" data-section="ring">The Ring</button>
+            <button class="nav-btn" data-section="proposal">The Question</button>
+            <button class="nav-btn" data-section="future">Our Future</button>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Our Story Section -->
+        <section id="story" class="section active">
+            <div class="story-section">
+                <h2 class="section-title">Our Beautiful Journey</h2>
+                <div class="story-timeline">
+                    <div class="story-card">
+                        <div class="story-date">The Day We Met</div>
+                        <p>I still remember the exact moment I saw you. It was like the universe paused and everything else faded away. Your smile was the most beautiful thing I had ever seen, and I knew my life would never be the same.</p>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-date">First Date Magic</div>
+                        <p>That coffee shop conversation that lasted for hours. We talked about everything and nothing, and I realized I had found my best friend. You laughed at my silly jokes and made me feel like I was exactly where I was meant to be.</p>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-date">Falling in Love</div>
+                        <p>Every day with you felt like a new chapter in the most beautiful book. The way you care, the way you understand me without words, the way you make ordinary moments extraordinary - that's when I knew I was completely, irrevocably in love with you.</p>
+                    </div>
+                    <div class="story-card">
+                        <div class="story-date">Today & Forever</div>
+                        <p>You've become my home, my safe place, my greatest adventure. Every moment with you is a treasure, and I want to spend the rest of my life making you as happy as you've made me.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Reasons Section -->
+        <section id="reasons" class="section">
+            <div class="reasons-section">
+                <h2 class="section-title">Why I Want to Spend Forever With You</h2>
+                <div class="reasons-grid">
+                    <div class="reason-card">
+                        <div class="reason-icon"><i class="fas fa-heart"></i></div>
+                        <h3>Your Heart</h3>
+                        <p>You have the kindest, most compassionate heart I've ever known. You care deeply about everyone around you.</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon"><i class="fas fa-laugh"></i></div>
+                        <h3>Your Laugh</h3>
+                        <p>Your laughter is my favorite sound in the world. It lights up any room and makes everything better.</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon"><i class="fas fa-star"></i></div>
+                        <h3>Your Strength</h3>
+                        <p>You're the strongest person I know. You face challenges with grace and never give up.</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon"><i class="fas fa-magic"></i></div>
+                        <h3>Your Magic</h3>
+                        <p>You have this magical way of making ordinary days feel special. Life with you is an adventure.</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon"><i class="fas fa-hand-holding-heart"></i></div>
+                        <h3>Your Support</h3>
+                        <p>You believe in me even when I don't believe in myself. You're my biggest cheerleader.</p>
+                    </div>
+                    <div class="reason-card">
+                        <div class="reason-icon"><i class="fas fa-home"></i></div>
+                        <h3>You're My Home</h3>
+                        <p>With you, I've found where I belong. You're my comfort, my peace, my everything.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Ring Section -->
+        <section id="ring" class="section">
+            <div class="ring-section">
+                <h2 class="section-title">A Symbol of My Eternal Love</h2>
+                <div class="ring-container">
+                    <div class="diamond-ring"></div>
+                    <div class="ring-text">Forever & Always</div>
+                </div>
+                <p style="font-size: 1.5rem; margin-top: 30px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    This ring represents my endless love for you. Like a diamond, my love for you is strong, precious, and eternal.
+                </p>
+            </div>
+        </section>
+        
+        <!-- Proposal Section -->
+        <section id="proposal" class="section">
+            <div class="proposal-section">
+                <h2 class="section-title">The Most Important Question</h2>
+                <div class="proposal-text">
+                    My dearest Suhana, from the moment I met you, I knew you were special. 
+                    Every day with you has been a blessing, every moment a treasure. 
+                    You've shown me what true love means - patience, kindness, laughter, and unwavering support.
+                    <br><br>
+                    You are my best friend, my soulmate, and the love of my life. 
+                    I can't imagine a future without you by my side.
+                    <br><br>
+                    <strong style="color: var(--gold);">Will you make me the happiest person in the world?</strong>
+                </div>
+                
+                <div class="proposal-buttons">
+                    <button class="proposal-btn yes-btn" id="yesBtn">
+                        <i class="fas fa-heart"></i> YES! A Thousand Times YES!
+                    </button>
+                    <button class="proposal-btn no-btn" id="noBtn">
+                        <i class="fas fa-times"></i> No
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Future Section -->
+        <section id="future" class="section">
+            <div class="future-section">
+                <h2 class="section-title">Our Beautiful Future Together</h2>
+                <div class="dreams-visual" id="dreamsVisual">
+                    <div class="dream-item" style="top: 10%; left: 10%;">
+                        <i class="fas fa-home" style="color: var(--gold); font-size: 2rem;"></i>
+                        <h3>Our Home</h3>
+                        <p>A place filled with love, laughter, and our dreams</p>
+                    </div>
+                    <div class="dream-item" style="top: 10%; right: 10%;">
+                        <i class="fas fa-globe-asia" style="color: var(--gold); font-size: 2rem;"></i>
+                        <h3>Travel the World</h3>
+                        <p>Exploring new places hand in hand</p>
+                    </div>
+                    <div class="dream-item" style="top: 50%; left: 5%;">
+                        <i class="fas fa-heart" style="color: var(--gold); font-size: 2rem;"></i>
+                        <h3>Grow Together</h3>
+                        <p>Supporting each other's dreams every step of the way</p>
+                    </div>
+                    <div class="dream-item" style="top: 50%; right: 5%;">
+                        <i class="fas fa-users" style="color: var(--gold); font-size: 2rem;"></i>
+                        <h3>Family</h3>
+                        <p>Building a family filled with love and laughter</p>
+                    </div>
+                    <div class="dream-item" style="bottom: 10%; left: 20%;">
+                        <i class="fas fa-star" style="color: var(--gold); font-size: 2rem;"></i>
+                        <h3>Create Memories</h3>
+                        <p>A lifetime of beautiful moments together</p>
+                    </div>
+                    <div class="dream-item" style="bottom: 10%; right: 20%;">
+                        <i class="fas fa-infinity" style="color: var(--gold); font-size: 2rem;"></i>
+                        <h3>Forever Love</h3>
+                        <p>A love that grows stronger with each passing year</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Confirmation Section (Hidden by default) -->
+        <section id="confirmation" class="confirmation-section">
+            <h1 class="celebration-title">She Said YES!</h1>
+            <div class="celebration-text">
+                The most beautiful word I've ever heard! 
+                <br><br>
+                From this moment forward, my life is yours and yours is mine. 
+                I promise to love you, cherish you, and stand by you through all of life's adventures.
+                <br><br>
+                This is just the beginning of our forever...
+            </div>
+            <div class="proposal-buttons">
+                <button class="proposal-btn yes-btn" id="shareBtn">
+                    <i class="fas fa-share-alt"></i> Share Our Joy
+                </button>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="agency-info">
+                Created with 💍 by <span class="agency-name">ASFRnest Solutions</span>
+            </div>
+            <p class="footer-text">
+                This custom proposal website was designed for Arman to create the most memorable moment of his life.
+                Every element was carefully crafted to express his love and commitment to Suhana in the most romantic way possible.
+            </p>
+            <div class="product-tag">Premium Proposal Website Package</div>
+            
+            <a href="https://www.facebook.com/ASFRnest" target="_blank" class="social-link">
+                <i class="fab fa-facebook-f"></i> Visit ASFRnest on Facebook
+            </a>
+            <p class="copyright">
+                © 2023 ASFRnest Solutions. All rights reserved. | Custom Proposal Websites
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Create stars background
+        function createStars() {
+            const container = document.getElementById('stars');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const size = Math.random() * 3 + 1;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 5;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${left}%`;
+                star.style.top = `${top}%`;
+                star.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(star);
+            }
+        }
+        
+        // Create floating diamonds
+        function createDiamonds() {
+            const container = document.getElementById('diamonds');
+            const diamondCount = 30;
+            const diamondSymbols = ['◆', '◇', '♦', '♢'];
+            
+            for (let i = 0; i < diamondCount; i++) {
+                const diamond = document.createElement('div');
+                diamond.classList.add('diamond');
+                diamond.innerHTML = diamondSymbols[Math.floor(Math.random() * diamondSymbols.length)];
+                
+                const left = Math.random() * 100;
+                const size = Math.random() * 20 + 15;
+                const duration = Math.random() * 10 + 20;
+                const delay = Math.random() * 5;
+                
+                diamond.style.left = `${left}%`;
+                diamond.style.fontSize = `${size}px`;
+                diamond.style.animationDuration = `${duration}s`;
+                diamond.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(diamond);
+            }
+        }
+        
+        // Navigation functionality
+        function setupNavigation() {
+            const navButtons = document.querySelectorAll('.nav-btn');
+            const sections = document.querySelectorAll('.section');
+            
+            navButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons and sections
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    sections.forEach(section => section.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    // Show corresponding section
+                    const sectionId = this.getAttribute('data-section');
+                    document.getElementById(sectionId).classList.add('active');
+                });
+            });
+        }
+        
+        // Proposal button functionality
+        function setupProposalButtons() {
+            const yesBtn = document.getElementById('yesBtn');
+            const noBtn = document.getElementById('noBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            
+            // Yes button - Show celebration
+            yesBtn.addEventListener('click', function() {
+                // Hide all sections
+                document.querySelectorAll('.section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show confirmation section
+                document.getElementById('confirmation').style.display = 'block';
+                document.getElementById('confirmation').classList.add('active');
+                
+                // Create celebration effect
+                createCelebration();
+                
+                // Play celebration sound (if allowed)
+                playCelebrationSound();
+            });
+            
+            // No button - Playful rejection
+            let noClicks = 0;
+            const noMessages = [
+                "Are you sure?",
+                "Maybe think about it again?",
+                "Please?",
+                "I'll ask again tomorrow!",
+                "I'm not giving up!",
+                "Okay, I'll wait forever!",
+                "Just kidding, click YES please! ❤"
+            ];
+            
+            noBtn.addEventListener('click', function() {
+                if (noClicks < noMessages.length) {
+                    this.innerHTML = `<i class="fas fa-times"></i> ${noMessages[noClicks]}`;
+                    
+                    // Make button smaller and move around
+                    const moveX = Math.random() * 100 - 50;
+                    const moveY = Math.random() * 100 - 50;
+                    this.style.transform = `translate(${moveX}px, ${moveY}px)`;
+                    
+                    noClicks++;
+                    
+                    // After certain clicks, make YES button bigger
+                    if (noClicks >= 3) {
+                        document.getElementById('yesBtn').style.transform = 'scale(1.2)';
+                    }
+                    
+                    if (noClicks >= noMessages.length - 2) {
+                        this.style.opacity = '0.5';
+                        this.style.cursor = 'not-allowed';
+                    }
+                }
+            });
+            
+            // Share button
+            shareBtn.addEventListener('click', function() {
+                alert("Share this beautiful moment with the world! \n\n(Feature: In a real implementation, this would open social media sharing options)");
+            });
+        }
+        
+        // Create celebration effect
+        function createCelebration() {
+            // Create falling hearts
+            for (let i = 0; i < 100; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = '❤';
+                    heart.style.position = 'fixed';
+                    heart.style.left = `${Math.random() * 100}%`;
+                    heart.style.top = '-50px';
+                    heart.style.fontSize = `${Math.random() * 30 + 20}px`;
+                    heart.style.color = ['#FF007F', '#FFD700', '#b9f2ff'][Math.floor(Math.random() * 3)];
+                    heart.style.zIndex = '9999';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.animation = `fallingHeart ${Math.random() * 3 + 2}s linear forwards`;
+                    
+                    document.body.appendChild(heart);
+                    
+                    // Remove heart after animation
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 5000);
+                }, i * 100);
+            }
+            
+            // Add CSS for falling animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fallingHeart {
+                    0% {
+                        transform: translateY(0) rotate(0deg);
+                        opacity: 1;
+                    }
+                    100% {
+                        transform: translateY(100vh) rotate(360deg);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+        
+        // Play celebration sound
+        function playCelebrationSound() {
+            // In a real implementation, you would play an audio file
+            // For this demo, we'll just show an alert
+            console.log("Celebration music playing!");
+        }
+        
+        // Initialize everything when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            createStars();
+            createDiamonds();
+            setupNavigation();
+            setupProposalButtons();
+            
+            // Show welcome message
+            setTimeout(() => {
+                alert("💍 A Special Message for Suhana 💍\n\nArman has something very important to ask you. Please explore this website to discover his heartfelt message and the question that will change both your lives forever!");
+            }, 1500);
+            
+            // Auto-rotate through sections every 30 seconds
+            let currentSection = 0;
+            const sections = ['story', 'reasons', 'ring', 'proposal', 'future'];
+            setInterval(() => {
+                if (!document.getElementById('confirmation').classList.contains('active')) {
+                    currentSection = (currentSection + 1) % sections.length;
+                    document.querySelector(`[data-section="${sections[currentSection]}"]`).click();
+                }
+            }, 30000);
+        });
+    </script>
+</body>
+</html>
